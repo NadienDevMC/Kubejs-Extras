@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nadiendev.kjsinfinityextras.compat.mekanismgenerators.mixin",
+  "plugin": "nadiendev.kjsinfinityextras.compat.mekanismgenerators.mixin.MekanismGeneratorsMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FissionReactorMultiblockDataMixin",
+    "FusionReactorMultiblockDataMixin",
+    "ChemicalTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

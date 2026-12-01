@@ -1,0 +1,307 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+logoFile = "logo.png"
+description = '''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[${neo_version},)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[${minecraft_version},)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "kubejs"
+    type = "required"
+    versionRange = "[${kubejs_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "rhino"
+    type = "required"
+    versionRange = "[${rhino_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "jei"
+    type = "required"
+    versionRange = "[${jei_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "nuclearcraft"
+    type = "optional"
+    versionRange = "[${nuclearcraft_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "extendedcrafting"
+    type = "optional"
+    versionRange = "[${extendedcrafting_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "enchanted"
+    type = "optional"
+    versionRange = "[${enchanted_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "mekanism"
+    type = "optional"
+    versionRange = "[${mekanism_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "mekmm"
+    type = "optional"
+    versionRange = "[${mekmm_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "mekanism_extras"
+    type = "optional"
+    versionRange = "[${mekanismextras_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "mekanismelements"
+    type = "optional"
+    versionRange = "[${mekanismelements_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "farmingforblockheads"
+    type = "optional"
+    versionRange = "[${farmingforblockheads_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "botania"
+    type = "optional"
+    versionRange = "[${botania_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "masterfulbotany"
+    type = "optional"
+    versionRange = "[${masterfulbotany_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "createaddition"
+    type = "optional"
+    versionRange = "[${createaddition_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "agritechtwo"
+    type = "optional"
+    versionRange = "[${agritechtwo_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "agritechevolved"
+    type = "optional"
+    versionRange = "[${agritechevolved_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "botanypots"
+    type = "optional"
+    versionRange = "[${botanypots_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "botanypotsmystical"
+    type = "optional"
+    versionRange = "[${botanypotsmystical_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "botanypotstiers"
+    type = "optional"
+    versionRange = "[${botanypotstiers_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ae2"
+    type = "optional"
+    versionRange = "[${ae2_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "apotheosis"
+    type = "optional"
+    versionRange = "[${apotheosis_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ad_astra"
+    type = "optional"
+    versionRange = "[${adastra_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "hephaestus"
+    type = "optional"
+    versionRange = "[${hephaestus_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "hostilenetworks"
+    type = "optional"
+    versionRange = "[${hostilenetworks_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "nuclearentangloporter"
+    type = "optional"
+    versionRange = "[${isotopelogistics_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "irregular_implements"
+    type = "optional"
+    versionRange = "[${irregularimplements_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "excessive_utilities"
+    type = "optional"
+    versionRange = "[${excessiveutilities_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "kjsbotanypots"
+    type = "optional"
+    versionRange = "[${kjsbotanypots_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "twilightforest"
+    type = "optional"
+    versionRange = "[${twilightforest_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "xycraft_core"
+    type = "optional"
+    versionRange = "[${xycraft_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbquests"
+    type = "optional"
+    versionRange = "[${ftbquests_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbchunks"
+    type = "optional"
+    versionRange = "[${ftbchunks_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "curios"
+    type = "optional"
+    versionRange = "[${curios_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbunearthed"
+    type = "optional"
+    versionRange = "[${ftbunearthed_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbechoes"
+    type = "optional"
+    versionRange = "[${ftbechoes_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "ftbstuff"
+    type = "optional"
+    versionRange = "[${ftbstuff_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "justdirethings"
+    type = "optional"
+    versionRange = "[${justdirethings_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "justdynathings"
+    type = "optional"
+    versionRange = "[${justdynathings_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.${mod_id}]]
+    modId = "hephaestus_tools"
+    type = "optional"
+    versionRange = "[${hephaestustools_version},)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[mixins]]
+    config = "kjsinfinityextras-create.mixins.json"
+
+[[mixins]]
+    config = "kjsinfinityextras-ae2.mixins.json"
+
+[[mixins]]
+    config = "kjsinfinityextras-mekanism.mixins.json"

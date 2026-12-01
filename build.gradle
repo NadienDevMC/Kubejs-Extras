@@ -1,0 +1,498 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.neoforged.gradle.userdev' version '7.0.171'
+}
+
+version = minecraft_version + "-" + mod_version + "-" + tag_lanzador
+group = mod_group_id
+
+base {
+    archivesName = mod_name
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+runs {
+    configureEach {
+        workingDirectory project.file('run')
+
+        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        systemProperty 'forge.logging.console.level', 'debug'
+
+        modSource sourceSets.main
+    }
+
+    client {
+        // memoria del juego (por defecto Java da 1/4 de la RAM, ~2 GB)
+        jvmArguments.add('-Xmx3G')
+        programArgument '--quickPlaySingleplayer'
+        programArgument 'New World'
+    }
+
+    server {
+        programArgument '--nogui'
+    }
+
+    data {
+        workingDirectory project.file('run-data')
+
+        programArguments.addAll '--mod', mod_id,
+                                '--all',
+                                '--output', file('src/generated/resources/').getAbsolutePath(),
+                                '--existing', file('src/main/resources/').getAbsolutePath()
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+// datagen: ./gradlew runData -Pdatagen  (sin los mods de prueba de runtimeOnly: el datagen de otros mods, como
+// Irregular Implements, se cae si le faltan sus dependencias)
+if (project.hasProperty('datagen')) {
+    configurations.runtimeOnly.withDependencies { deps -> deps.removeIf { it.group != 'mezz.jei' } } // JEI es obligatoria
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'KubeJS'
+        url = 'https://maven.latvian.dev/releases'
+        content {
+            // kubejs, rhino
+            includeGroup 'dev.latvian.mods'
+            includeGroup 'dev.latvian.apps'
+        }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content {
+            // jei, patchouli, botany pots, bookshelf, botany pots mystical
+            includeGroup 'mezz.jei'
+            includeGroup 'vazkii.patchouli'
+            includeGroup 'net.darkhax.botanypots'
+            includeGroup 'net.darkhax.bookshelf'
+            includeGroup 'net.darkhax.botanypotsmystical'
+        }
+    }
+    maven {
+        name = 'ModMaven'
+        url = 'https://modmaven.dev/'
+        content {
+            // mekanism, mekanism generators
+            includeGroup 'mekanism'
+        }
+    }
+    maven {
+        name = 'CreateMod'
+        url = 'https://maven.createmod.net'
+        content {
+            // create, ponder, flywheel
+            includeGroup 'com.simibubi.create'
+            includeGroup 'net.createmod.ponder'
+            includeGroup 'dev.engine-room.flywheel'
+        }
+    }
+    maven {
+        name = 'IThundxR'
+        url = 'https://maven.ithundxr.dev/snapshots'
+        content {
+            // registrate
+            includeGroup 'com.tterrag.registrate'
+        }
+    }
+    maven {
+        name = 'Curios'
+        url = 'https://maven.theillusivec4.top/'
+        content {
+            includeGroup 'top.theillusivec4.curios'
+        }
+    }
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
+    maven {
+        name = 'ModdingX'
+        url = 'https://maven.moddingx.org'
+        content {
+            // libx
+            includeGroup 'org.moddingx'
+        }
+    }
+    maven {
+        name = 'NeoForged'
+        url = 'https://maven.neoforged.net/releases'
+        content {
+            // ae2, guideme
+            includeGroup 'org.appliedenergistics'
+        }
+    }
+    maven {
+        name = 'ShadowsOfFire'
+        url = 'https://maven.shadowsoffire.dev/releases'
+        content {
+            // apotheosis, placebo, apothic attributes, hostile neural networks
+            includeGroup 'dev.shadowsoffire'
+        }
+    }
+    maven {
+        name = 'TeamResourceful'
+        url = 'https://maven.teamresourceful.com/repository/maven-public/'
+        content {
+            // resourceful lib, resourceful config, athena
+            includeGroup 'com.teamresourceful.resourcefullib'
+            includeGroup 'com.teamresourceful.resourcefulconfig'
+            includeGroup 'earth.terrarium.athena'
+        }
+    }
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+        content {
+            // animated-gif-lib (requerido por kubejs)
+            includeGroup 'com.github.rtyley'
+        }
+    }
+    maven {
+        name = 'KotlinForForge'
+        url = 'https://thedarkcolour.github.io/KotlinForForge/'
+        content {
+            includeGroup 'thedarkcolour'
+        }
+    }
+    maven {
+        name = 'Tamaized'
+        url = 'https://maven.tamaized.com/releases'
+        content {
+            // twilight forest
+            includeGroup 'team-twilight'
+        }
+    }
+    maven {
+        name = 'FTB'
+        url = 'https://maven.ftb.dev/releases'
+        content {
+            // ftb quests, ftb chunks, ftb library, ftb teams
+            includeGroup 'dev.ftb.mods'
+        }
+    }
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev/'
+        content {
+            includeGroup 'dev.architectury'
+        }
+    }
+    maven {
+        name = 'CurseMaven'
+        url = 'https://www.cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+}
+
+dependencies {
+    // NeoForge
+    implementation "net.neoforged:neoforge:${neo_version}"
+
+    // KubeJS
+    implementation "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
+    // rhino
+    implementation "dev.latvian.mods:rhino:${rhino_version}"
+
+    // jei
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}") { transitive = false }
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
+
+    // nuclearcraft
+    compileOnly "curse.maven:nuclearcraft-neoteric-${nuclearcraft_id}:${nuclearcraft_file_id}"
+    runtimeOnly "curse.maven:nuclearcraft-neoteric-${nuclearcraft_id}:${nuclearcraft_file_id}"
+    // nuclear radiation (requerido por nuclearcraft)
+    compileOnly "curse.maven:nuclear-radiation-${nuclearradiation_id}:${nuclearradiation_file_id}"
+    runtimeOnly "curse.maven:nuclear-radiation-${nuclearradiation_id}:${nuclearradiation_file_id}"
+    // curios api (requerido por nuclearcraft y masterful botany)
+    compileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}") { transitive = false }
+    runtimeOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}") { transitive = false }
+
+    // extended crafting
+    compileOnly "curse.maven:extended-crafting-${extendedcrafting_id}:${extendedcrafting_file_id}"
+    runtimeOnly "curse.maven:extended-crafting-${extendedcrafting_id}:${extendedcrafting_file_id}"
+    // cucumber (requerido por extended crafting)
+    compileOnly "curse.maven:cucumber-${cucumber_id}:${cucumber_file_id}"
+    runtimeOnly "curse.maven:cucumber-${cucumber_id}:${cucumber_file_id}"
+
+    // enchanted: witchcraft
+    compileOnly "curse.maven:enchanted-witchcraft-${enchanted_id}:${enchanted_file_id}"
+    runtimeOnly "curse.maven:enchanted-witchcraft-${enchanted_id}:${enchanted_file_id}"
+    // geckolib, modopedia y stateobserver (requeridos por enchanted)
+    runtimeOnly("software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}") { transitive = false }
+    runtimeOnly "curse.maven:modopedia-${modopedia_id}:${modopedia_file_id}"
+    runtimeOnly "curse.maven:stateobserver-${stateobserver_id}:${stateobserver_file_id}"
+
+    // mekanism
+    compileOnly("mekanism:Mekanism:${mekanism_version}") { transitive = false }
+    runtimeOnly("mekanism:Mekanism:${mekanism_version}") { transitive = false }
+    // mekanism generators (requerido por mekanism elements)
+    compileOnly("mekanism:Mekanism:${mekanism_version}:generators") { transitive = false }
+    runtimeOnly("mekanism:Mekanism:${mekanism_version}:generators") { transitive = false }
+    // mekanism more machines
+    compileOnly "curse.maven:mekanism-more-machine-${mekmm_id}:${mekmm_file_id}"
+    runtimeOnly "curse.maven:mekanism-more-machine-${mekmm_id}:${mekmm_file_id}"
+    // mekanism extras
+    compileOnly "curse.maven:mekanism-extras-${mekanismextras_id}:${mekanismextras_file_id}"
+    runtimeOnly "curse.maven:mekanism-extras-${mekanismextras_id}:${mekanismextras_file_id}"
+    // mekanism elements
+    compileOnly "curse.maven:mekanism-elements-${mekanismelements_id}:${mekanismelements_file_id}"
+    runtimeOnly "curse.maven:mekanism-elements-${mekanismelements_id}:${mekanismelements_file_id}"
+
+    // farming for blockheads
+    compileOnly "curse.maven:farming-for-blockheads-${farmingforblockheads_id}:${farmingforblockheads_file_id}"
+    runtimeOnly "curse.maven:farming-for-blockheads-${farmingforblockheads_id}:${farmingforblockheads_file_id}"
+    // balm (requerido por farming for blockheads)
+    compileOnly "curse.maven:balm-${balm_id}:${balm_file_id}"
+    runtimeOnly "curse.maven:balm-${balm_id}:${balm_file_id}"
+
+    // botania revived
+    compileOnly "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
+    runtimeOnly "curse.maven:botania-revived-${botania_id}:${botania_file_id}"
+    // masterful botany
+    compileOnly "curse.maven:masterful-botany-${masterfulbotany_id}:${masterfulbotany_file_id}"
+    runtimeOnly "curse.maven:masterful-botany-${masterfulbotany_id}:${masterfulbotany_file_id}"
+    // patchouli (requerido por botania, masterful botany y mekanism elements)
+    runtimeOnly("vazkii.patchouli:Patchouli:${patchouli_version}") { transitive = false }
+    // libx (requerido por masterful botany)
+    runtimeOnly("org.moddingx:LibX:${libx_version}") { transitive = false }
+
+    // create
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    runtimeOnly("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
+    // registrate, flywheel y ponder (requeridos por create)
+    compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
+    runtimeOnly "com.tterrag.registrate:Registrate:${registrate_version}"
+    runtimeOnly "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+    runtimeOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}") { transitive = false }
+    // create crafts & additions
+    compileOnly "curse.maven:create-crafts-additions-${createaddition_id}:${createaddition_file_id}"
+    runtimeOnly "curse.maven:create-crafts-additions-${createaddition_id}:${createaddition_file_id}"
+
+    // botany pots
+    compileOnly("net.darkhax.botanypots:botanypots-neoforge-${minecraft_version}:${botanypots_version}") { transitive = false }
+    runtimeOnly("net.darkhax.botanypots:botanypots-neoforge-${minecraft_version}:${botanypots_version}") { transitive = false }
+    // bookshelf y prickle (requeridos por botany pots)
+    compileOnly("net.darkhax.bookshelf:bookshelf-neoforge-${minecraft_version}:${bookshelf_version}") { transitive = false }
+    runtimeOnly("net.darkhax.bookshelf:bookshelf-neoforge-${minecraft_version}:${bookshelf_version}") { transitive = false }
+    compileOnly "curse.maven:prickle-${prickle_id}:${prickle_file_id}"
+    runtimeOnly "curse.maven:prickle-${prickle_id}:${prickle_file_id}"
+    // botany pots tiers
+    compileOnly "curse.maven:botany-pots-tiers-${botanypotstiers_id}:${botanypotstiers_file_id}"
+    runtimeOnly "curse.maven:botany-pots-tiers-${botanypotstiers_id}:${botanypotstiers_file_id}"
+    // mystical agriculture (requerido por botany pots mystical; usa cucumber)
+    compileOnly "curse.maven:mystical-agriculture-${mysticalagriculture_id}:${mysticalagriculture_file_id}"
+    runtimeOnly "curse.maven:mystical-agriculture-${mysticalagriculture_id}:${mysticalagriculture_file_id}"
+    // botany pots mystical
+    compileOnly("net.darkhax.botanypotsmystical:botanypotsmystical-neoforge-${minecraft_version}:${botanypotsmystical_version}") { transitive = false }
+    runtimeOnly("net.darkhax.botanypotsmystical:botanypotsmystical-neoforge-${minecraft_version}:${botanypotsmystical_version}") { transitive = false }
+
+    // applied energistics 2
+    compileOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
+    runtimeOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
+    // guideme (requerido por ae2)
+    compileOnly("org.appliedenergistics:guideme:${guideme_version}") { transitive = false }
+    runtimeOnly("org.appliedenergistics:guideme:${guideme_version}") { transitive = false }
+
+    // apotheosis
+    compileOnly("dev.shadowsoffire:Apotheosis:${apotheosis_version}") { transitive = false }
+    runtimeOnly("dev.shadowsoffire:Apotheosis:${apotheosis_version}") { transitive = false }
+    // placebo y apothic attributes (requeridos por apotheosis)
+    compileOnly("dev.shadowsoffire:Placebo:${placebo_version}") { transitive = false }
+    runtimeOnly("dev.shadowsoffire:Placebo:${placebo_version}") { transitive = false }
+    compileOnly("dev.shadowsoffire:ApothicAttributes:${apothicattributes_version}") { transitive = false }
+    runtimeOnly("dev.shadowsoffire:ApothicAttributes:${apothicattributes_version}") { transitive = false }
+
+    // hostile neural networks
+    compileOnly("dev.shadowsoffire:HostileNeuralNetworks:${hostilenetworks_version}") { transitive = false }
+    runtimeOnly("dev.shadowsoffire:HostileNeuralNetworks:${hostilenetworks_version}") { transitive = false }
+
+    // ad astra
+    compileOnly "curse.maven:ad-astra-${adastra_id}:${adastra_file_id}"
+    runtimeOnly "curse.maven:ad-astra-${adastra_id}:${adastra_file_id}"
+    // common storage lib, resourceful lib y resourceful config (requeridos por ad astra)
+    compileOnly "curse.maven:common-storage-lib-${commonstoragelib_id}:${commonstoragelib_file_id}"
+    runtimeOnly "curse.maven:common-storage-lib-${commonstoragelib_id}:${commonstoragelib_file_id}"
+    compileOnly("com.teamresourceful.resourcefullib:resourcefullib-neoforge-1.21:${resourcefullib_version}") { transitive = false }
+    runtimeOnly("com.teamresourceful.resourcefullib:resourcefullib-neoforge-1.21:${resourcefullib_version}") { transitive = false }
+    runtimeOnly("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-1.21:${resourcefulconfig_version}") { transitive = false }
+
+    // hephaestus forge
+    compileOnly "curse.maven:hephaestus-forge-${hephaestus_id}:${hephaestus_file_id}"
+    runtimeOnly "curse.maven:hephaestus-forge-${hephaestus_id}:${hephaestus_file_id}"
+    // hephaestus tools
+    compileOnly "curse.maven:hephaestus-tools-${hephaestustools_id}:${hephaestustools_file_id}"
+    runtimeOnly "curse.maven:hephaestus-tools-${hephaestustools_id}:${hephaestustools_file_id}"
+    // player animation library (requerido por hephaestus tools)
+    runtimeOnly "curse.maven:player-animation-library-${playeranimlib_id}:${playeranimlib_file_id}"
+    // athena (requerido por hephaestus forge)
+    runtimeOnly("earth.terrarium.athena:athena-neoforge-${minecraft_version}:${athena_version}") { transitive = false }
+
+    // isotope logistics (addon de mekanism)
+    compileOnly "curse.maven:mekanism-isotope-logistics-${isotopelogistics_id}:${isotopelogistics_file_id}"
+    runtimeOnly "curse.maven:mekanism-isotope-logistics-${isotopelogistics_id}:${isotopelogistics_file_id}"
+
+    // irregular implements
+    compileOnly "curse.maven:irregular-implements-${irregularimplements_id}:${irregularimplements_file_id}"
+    runtimeOnly "curse.maven:irregular-implements-${irregularimplements_id}:${irregularimplements_file_id}"
+    // excessive utilities
+    compileOnly "curse.maven:excessive-utilities-${excessiveutilities_id}:${excessiveutilities_file_id}"
+    runtimeOnly "curse.maven:excessive-utilities-${excessiveutilities_id}:${excessiveutilities_file_id}"
+    // aaron y kotlin for forge (requeridos por irregular implements y excessive utilities)
+    compileOnly "curse.maven:aaron-${aaron_id}:${aaron_file_id}"
+    runtimeOnly "curse.maven:aaron-${aaron_id}:${aaron_file_id}"
+    compileOnly "thedarkcolour:kotlinforforge-neoforge:${kotlinforforge_version}"
+    runtimeOnly "thedarkcolour:kotlinforforge-neoforge:${kotlinforforge_version}"
+
+    // twilight forest
+    compileOnly("team-twilight:twilightforest:${twilightforest_version}:universal") { transitive = false }
+    runtimeOnly("team-twilight:twilightforest:${twilightforest_version}:universal") { transitive = false }
+
+    // xycraft (core, world, machines, override)
+    compileOnly "curse.maven:xycraft-${xycraftcore_id}:${xycraftcore_file_id}"
+    runtimeOnly "curse.maven:xycraft-${xycraftcore_id}:${xycraftcore_file_id}"
+    compileOnly "curse.maven:xycraft-world-${xycraftworld_id}:${xycraftworld_file_id}"
+    runtimeOnly "curse.maven:xycraft-world-${xycraftworld_id}:${xycraftworld_file_id}"
+    compileOnly "curse.maven:xycraft-machines-${xycraftmachines_id}:${xycraftmachines_file_id}"
+    runtimeOnly "curse.maven:xycraft-machines-${xycraftmachines_id}:${xycraftmachines_file_id}"
+    compileOnly "curse.maven:xycraft-override-${xycraftoverride_id}:${xycraftoverride_file_id}"
+    runtimeOnly "curse.maven:xycraft-override-${xycraftoverride_id}:${xycraftoverride_file_id}"
+
+    // ftb quests y ftb chunks
+    compileOnly("dev.ftb.mods:ftb-quests-neoforge:${ftbquests_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-quests-neoforge:${ftbquests_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftbchunks_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftbchunks_version}") { transitive = false }
+    // ftb unearthed, ftb echoes y ftb xmod compat (este último trae el soporte KubeJS oficial de FTB Quests/Chunks)
+    compileOnly("dev.ftb.mods:ftb-unearthed:${ftbunearthed_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-unearthed:${ftbunearthed_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-echoes:${ftbechoes_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-echoes:${ftbechoes_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-xmod-compat-neoforge:${ftbxmodcompat_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-xmod-compat-neoforge:${ftbxmodcompat_version}") { transitive = false }
+    // ftb stuff & things
+    compileOnly("dev.ftb.mods:ftb-stuff-things:${ftbstuff_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-stuff-things:${ftbstuff_version}") { transitive = false }
+    // ftb library, ftb teams y architectury (requeridos por ftb quests y ftb chunks)
+    compileOnly("dev.ftb.mods:ftb-library-neoforge:${ftblibrary_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-library-neoforge:${ftblibrary_version}") { transitive = false }
+    compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftbteams_version}") { transitive = false }
+    runtimeOnly("dev.ftb.mods:ftb-teams-neoforge:${ftbteams_version}") { transitive = false }
+    compileOnly("dev.architectury:architectury-neoforge:${architectury_version}") { transitive = false }
+    runtimeOnly("dev.architectury:architectury-neoforge:${architectury_version}") { transitive = false }
+
+    // just dire things y just dyna things
+    compileOnly "curse.maven:just-dire-things-${justdirethings_id}:${justdirethings_file_id}"
+    runtimeOnly "curse.maven:just-dire-things-${justdirethings_id}:${justdirethings_file_id}"
+    compileOnly "curse.maven:just-dyna-things-${justdynathings_id}:${justdynathings_file_id}"
+    runtimeOnly "curse.maven:just-dyna-things-${justdynathings_id}:${justdynathings_file_id}"
+
+    // agritech two
+    compileOnly "curse.maven:agritech-two-${agritechtwo_id}:${agritechtwo_file_id}"
+    runtimeOnly "curse.maven:agritech-two-${agritechtwo_id}:${agritechtwo_file_id}"
+    // agritech evolved
+    compileOnly "curse.maven:agritech-evolved-${agritechevolved_id}:${agritechevolved_file_id}"
+    runtimeOnly "curse.maven:agritech-evolved-${agritechevolved_id}:${agritechevolved_file_id}"
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+        minecraft_version          : minecraft_version,
+        neo_version                : neo_version,
+        loader_version             : loader_version,
+        mod_id                     : mod_id,
+        mod_name                   : mod_named,
+        mod_license                : mod_license,
+        mod_version                : mod_version,
+        mod_authors                : mod_authors,
+        mod_description            : mod_description,
+        kubejs_version             : kubejs_version,
+        rhino_version              : rhino_version,
+        nuclearcraft_version       : nuclearcraft_version,
+        extendedcrafting_version   : extendedcrafting_version,
+        enchanted_version          : enchanted_version,
+        mekanism_version           : mekanism_version,
+        mekmm_version              : mekmm_version,
+        mekanismextras_version     : mekanismextras_version,
+        mekanismelements_version   : mekanismelements_version,
+        farmingforblockheads_version: farmingforblockheads_version,
+        botania_version            : botania_version,
+        masterfulbotany_version    : masterfulbotany_version,
+        createaddition_version     : createaddition_version,
+        agritechtwo_version        : agritechtwo_version,
+        agritechevolved_version    : agritechevolved_version,
+        botanypots_version         : botanypots_version,
+        botanypotsmystical_version : botanypotsmystical_version,
+        botanypotstiers_version    : botanypotstiers_version,
+        kjsbotanypots_version      : kjsbotanypots_version,
+        ae2_version                : ae2_version,
+        apotheosis_version         : apotheosis_version,
+        adastra_version            : adastra_version,
+        hephaestus_version         : hephaestus_version,
+        hostilenetworks_version    : hostilenetworks_version,
+        isotopelogistics_version   : isotopelogistics_version,
+        irregularimplements_version: irregularimplements_version,
+        excessiveutilities_version : excessiveutilities_version,
+        twilightforest_version     : twilightforest_version,
+        xycraft_version            : xycraft_version,
+        ftbquests_version          : ftbquests_version,
+        ftbchunks_version          : ftbchunks_version,
+        jei_version                : jei_version,
+        curios_version             : curios_version,
+        create_version             : create_version,
+        ftbunearthed_version       : ftbunearthed_version,
+        ftbechoes_version          : ftbechoes_version,
+        ftbstuff_version           : ftbstuff_version,
+        justdirethings_version     : justdirethings_version,
+        justdynathings_version     : justdynathings_version,
+        hephaestustools_version    : hephaestustools_version
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            "Specification-Title"     : mod_name,
+            "Specification-Vendor"    : mod_authors,
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.version,
+            "Implementation-Vendor"   : mod_authors,
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    main {
+        resources {
+            exclude '.cache'
+        }
+    }
+}

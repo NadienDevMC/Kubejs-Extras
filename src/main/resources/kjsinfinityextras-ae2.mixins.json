@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nadiendev.kjsinfinityextras.compat.ae2.mixin",
+  "plugin": "nadiendev.kjsinfinityextras.compat.ae2.mixin.AE2MixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MeteoritePlacerMixin",
+    "ItemEntityTransformMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

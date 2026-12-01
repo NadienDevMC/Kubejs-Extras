@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nadiendev.kjsinfinityextras.compat.create.mixin",
+  "plugin": "nadiendev.kjsinfinityextras.compat.create.mixin.CreateMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BasinBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

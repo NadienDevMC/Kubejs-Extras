@@ -1,0 +1,39 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+runs
+run-data
+
+repo
+src/generated/resources/.cache
+src/generated/resources/.cache/*
+src\generated\resources\.cache
+.github\modernize
+
+
+# notas de trabajo, wiki (repo aparte), descripcion de CurseForge y fuentes del logo
+continuar.md
+caracteristicas.md
+wiki/
+CURSEFORGE.md
+logo/
+*.log
